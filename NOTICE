@@ -1,0 +1,32 @@
+GeoDP3
+Copyright 2026 GeoDP3 contributors.
+
+GeoDP3-authored contributions and modifications are licensed under Apache-2.0.
+Retained upstream code keeps its original license and copyright. This notice
+does not claim ownership of upstream work or alter its original license.
+
+Upstream acknowledgments:
+- PocketDP3: Jinhao Zhang and the PocketDP3 contributors; Apache-2.0 declared
+  in the upstream README. The inspected upstream tree has no separate LICENSE
+  or NOTICE file. The standard Apache-2.0 text is included as LICENSE.
+- 3D Diffusion Policy: Copyright (c) 2024 Yanjie Ze; MIT.
+- Diffusion Policy: Copyright (c) 2023 Columbia Artificial Intelligence and
+  Robotics Lab; MIT.
+- RoboTwin: Copyright (c) 2025 Tianxing Chen (陈天行); MIT.
+- VRL3: Copyright (c) Microsoft Corporation; MIT.
+- RRL: Copyright (c) Rutav Shah, Indian Institute of Technlogy Kharagpur;
+  Copyright (c) Facebook, Inc. and its affiliates; Apache-2.0.
+- mj_pc: Copyright (c) 2021, Matt; BSD-3-Clause.
+- SciPy: Copyright (c) 2001, 2002 Enthought, Inc.; Copyright (c) 2003-2019
+  SciPy Developers; BSD-3-Clause (v1.3.0 source referenced by the utility).
+
+Modified-file notices identify this distribution's integration changes.
+Changes include the GeoDP3 encoder and denoiser integration, condition/loss
+extensions, package/import adaptation, dataset-budget enforcement, portable
+paths, checkpoint handling, and simulation-only source packaging. Original
+inline copyright notices are retained.
+
+See THIRD_PARTY_NOTICES.md for component scope, original source links and
+license text locations. Separately installed dependencies are not included
+in this distribution and retain their own licenses. No upstream author or
+organization is represented as endorsing GeoDP3.

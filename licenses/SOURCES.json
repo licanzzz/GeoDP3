@@ -1,0 +1,62 @@
+[
+  {
+    "component": "dp3",
+    "license_file": "DP3-MIT.txt",
+    "source_url": "https://github.com/YanjieZe/3D-Diffusion-Policy/blob/master/LICENSE",
+    "github_blob_sha": "773d21dbcee2fa85945cf45c240d430dc412723d",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "dp",
+    "license_file": "DiffusionPolicy-MIT.txt",
+    "source_url": "https://github.com/real-stanford/diffusion_policy/blob/main/LICENSE",
+    "github_blob_sha": "a2eb6cb62c1472fa2de9b6f1f6e0f97af8ba96e7",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "robotwin",
+    "license_file": "RoboTwin-MIT.txt",
+    "source_url": "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/LICENSE",
+    "github_blob_sha": "5f0a83b75f7b8fa2828766c65dea5ee8d4eedb1f",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "rrl",
+    "license_file": "RRL-Apache-2.0.txt",
+    "source_url": "https://github.com/facebookresearch/RRL/blob/main/LICENSE",
+    "github_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "vrl3",
+    "license_file": "VRL3-MIT.txt",
+    "source_url": "https://github.com/microsoft/VRL3/blob/main/LICENSE",
+    "github_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "mjpc",
+    "license_file": "mj_pc-BSD-3-Clause.txt",
+    "source_url": "https://github.com/mattcorsaro1/mj_pc/blob/main/LICENSE",
+    "github_blob_sha": "38629c59c17eedba6a3a31281b3e3ee2693d4841",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "scipy",
+    "license_file": "SciPy-BSD-3-Clause.txt",
+    "source_url": "https://github.com/scipy/scipy/blob/v1.3.0/LICENSE.txt",
+    "github_blob_sha": "e2cd99a9c31c5ed8182b8c7a8f55fb4a89c0e576",
+    "retrieved_on": "2026-12-04"
+  },
+  {
+    "component": "PocketDP3",
+    "license": "Apache-2.0 (explicit upstream README declaration)",
+    "readme_url": "https://github.com/jhz1192/PocketDP3/blob/main/README.md",
+    "readme_blob_sha": "88db6bff067f8e5baebb885e76ea38a06e111831",
+    "license_declaration": "This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.",
+    "tree_sha": "5e20a58f102848daf6014e64df6517787b464ee2",
+    "standalone_license_or_notice_present": false,
+    "retrieved_on": "2026-12-04",
+    "license_text": "../LICENSE"
+  }
+]

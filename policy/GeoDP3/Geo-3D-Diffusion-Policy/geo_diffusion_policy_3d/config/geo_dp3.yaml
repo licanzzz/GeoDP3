@@ -1,0 +1,144 @@
+defaults:
+- _self_
+- task: demo_task
+name: train_dp3_geo
+setting: pointcloud1024
+expert_data_num: 50
+task_name: ${task.name}
+shape_meta: ${task.shape_meta}
+exp_name: debug
+horizon: 16
+n_obs_steps: 2
+n_action_steps: 15
+n_latency_steps: 0
+dataset_obs_steps: ${n_obs_steps}
+keypoint_visible_rate: 1.0
+obs_as_global_cond: true
+policy:
+  _target_: geo_diffusion_policy_3d.policy.geo_dp3.GeoDP3
+  use_point_crop: true
+  condition_type: film
+  mlp_hidden_dim: 128
+  mlp_depth: 4
+  mlp_dropout: 0.0
+  mlp_mlp_ratio: 4
+  diffusion_step_embed_dim: 128
+  crop_shape:
+  - 80
+  - 80
+  encoder_output_dim: 128
+  horizon: ${horizon}
+  n_action_steps: ${n_action_steps}
+  n_obs_steps: ${n_obs_steps}
+  noise_scheduler:
+    _target_: diffusers.schedulers.scheduling_ddim.DDIMScheduler
+    num_train_timesteps: 100
+    beta_start: 0.0001
+    beta_end: 0.02
+    beta_schedule: squaredcos_cap_v2
+    clip_sample: true
+    set_alpha_to_one: true
+    steps_offset: 0
+    prediction_type: sample
+  num_inference_steps: 2
+  obs_as_global_cond: true
+  shape_meta: ${shape_meta}
+  use_pc_color: false
+  pointnet_type: multi_stage_pointnet
+  point_downsample: false
+  pointcloud_encoder_cfg:
+    in_channels: 3
+    out_channels: ${policy.encoder_output_dim}
+    num_points: 1024
+    h_dim: 128
+    num_layers: 4
+    use_lga: true
+    local_stages:
+    - 0
+    lga_k: 16
+    lga_hidden_dim: 64
+    use_state_query_attn: true
+    state_query_attn_stages:
+    - 1
+    state_query_num_heads: 4
+    state_query_hidden_dim: 128
+    state_query_dropout: 0.0
+    state_query_res_scale: 0.05
+    state_query_init_logit: -3.0
+  use_temporal_mamba: true
+  mamba_d_state: 16
+  mamba_d_conv: 4
+  mamba_expand: 2
+ema:
+  _target_: geo_diffusion_policy_3d.model.diffusion.ema_model.EMAModel
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+dataloader:
+  batch_size: 128
+  num_workers: 8
+  shuffle: true
+  pin_memory: true
+  persistent_workers: false
+val_dataloader:
+  batch_size: 128
+  num_workers: 8
+  shuffle: false
+  pin_memory: true
+  persistent_workers: false
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 0.0001
+  betas:
+  - 0.95
+  - 0.999
+  eps: 1.0e-08
+  weight_decay: 1.0e-06
+training:
+  device: cuda:0
+  seed: 0
+  debug: false
+  resume: false
+  lr_scheduler: cosine
+  lr_warmup_steps: 500
+  num_epochs: 600
+  gradient_accumulate_every: 1
+  use_ema: true
+  rollout_every: 200
+  checkpoint_every: 600
+  val_every: 1
+  sample_every: 5
+  max_train_steps: null
+  max_val_steps: null
+  tqdm_interval_sec: 1.0
+logging:
+  group: ${exp_name}
+  id: null
+  mode: offline
+  name: ${training.seed}
+  project: dp3
+  resume: false
+  tags:
+  - dp3
+checkpoint:
+  save_ckpt: true
+  topk:
+    monitor_key: val_loss
+    mode: min
+    k: 1
+    format_str: epoch={epoch:04d}-val_loss={val_loss:.6f}.ckpt
+  save_last_ckpt: true
+  save_last_snapshot: false
+multi_run:
+  run_dir: data/outputs/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task_name}
+  wandb_name_base: ${now:%Y.%m.%d-%H.%M.%S}_${name}_${task_name}
+hydra:
+  job:
+    override_dirname: ${name}
+  run:
+    dir: data/outputs/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task_name}
+  sweep:
+    dir: data/outputs/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task_name}
+    subdir: ${hydra.job.num}
