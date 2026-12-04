@@ -89,7 +89,7 @@ For RoboTwin, place your checkpoint at `policy/GeoDP3/checkpoints/<task>-<settin
 bash policy/GeoDP3/eval.sh beat_block_hammer pointcloud1024 pointcloud1024 50 0 0
 ```
 
-The arguments are task, RoboTwin task configuration, checkpoint setting, demonstration count, seed and GPU index. The matching task configuration must enable point clouds and provide the observation dimensions in `config/task/demo_task.yaml`. The external RoboTwin runner controls episode counts and scene randomization. No checkpoint is distributed here.
+The arguments are task, RoboTwin task configuration, checkpoint setting, demonstration count, seed and GPU index. The matching task configuration must enable point clouds and provide the observation dimensions in `config/task/demo_task.yaml`. The external RoboTwin runner controls episode counts and scene randomization.
 
 ## Attribution and license
 
