@@ -1,3 +1,0 @@
-# Install after a compatible CUDA-enabled PyTorch environment is ready.
-causal-conv1d==1.6.1
-mamba-ssm==2.3.1

@@ -2,10 +2,6 @@
 
 Source-only preparation for **GeoDP3: State-Related Geometric Perception for a Fast and Compact 3D Diffusion Policy in Robotic Manipulation**.
 
-This package contains the complete point-cloud policy (LGA, SQA, shared-weight bidirectional MambaDiM, latent temporal differences and weighted action-step loss), the Adroit/MetaWorld training workspace, the RoboTwin training workspace, dataset readers, data conversion code, and evaluation adapters. It contains **no datasets, pretrained weights, experiment results or logs**. Baseline policies, ablation configurations, heatmap pipelines and benchmark assets are excluded.
-
-**Release status:** simulation-only code with defaults aligned to the supplied camera-ready manuscript and technical appendix. GeoDP3-authored code and modifications are distributed under Apache-2.0; retained upstream components keep their original licenses. See [REPRODUCTION_NOTES.md](REPRODUCTION_NOTES.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A full CUDA training run and simulator rollout have not been validated in this preparation.
-
 ## Layout
 
 ```text
@@ -41,7 +37,7 @@ The supplied environment was Linux, Python 3.10, PyTorch `2.6.0+cu124`, torchvis
 
 ```bash
 pip install -r requirements.txt
-pip install --no-build-isolation -r requirements-cuda.txt
+pip install --no-build-isolation causal-conv1d==1.6.1 mamba-ssm==2.3.1
 pip install -e policy/GeoDP3/Geo-3D-Diffusion-Policy
 ```
 
@@ -62,10 +58,6 @@ export GEODP3_DATA_DIR=/absolute/path/to/your/datasets
 ```
 
 Adroit/MetaWorld configurations expect `<task_config_name>_expert.zarr`, for example `adroit_door_expert.zarr` or `metaworld_basketball_expert.zarr`. RoboTwin expects `<task>-<setting>-<num_demos>.zarr`, for example `beat_block_hammer-pointcloud1024-50.zarr`.
-
-The demonstration budget is **50 on RoboTwin** and **10 on Adroit/MetaWorld**. The readers restrict the replay buffer to the first 50 or 10 episodes **before** splitting and fitting normalization statistics; extra episodes in a larger store are excluded. A smaller store raises an error. The existing `val_ratio=0.02` is retained: the configured split uses 49/1 training/validation episodes on RoboTwin and 9/1 on Adroit/MetaWorld. Thus 50/10 is the total demonstration budget, including validation; the paper does not specify a different split. Both readers and the launcher use the selected training seed. See [HYPERPARAMETERS.md](HYPERPARAMETERS.md).
-
-Each Zarr store contains `data/state`, `data/action`, `data/point_cloud` and `meta/episode_ends`. The dataset readers map `state` to `obs.agent_pos`. Action dimensions and point counts are specified by each task configuration. Dataset readers and normalizer code are included because training and inference need them; the stores themselves are excluded.
 
 For RoboTwin, copy `policy/GeoDP3` into your RoboTwin checkout's `policy/` directory. From the RoboTwin repository root, convert your locally held HDF5 demonstrations:
 
