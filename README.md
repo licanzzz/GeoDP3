@@ -41,14 +41,6 @@ pip install --no-build-isolation causal-conv1d==1.6.1 mamba-ssm==2.3.1
 pip install -e policy/GeoDP3/Geo-3D-Diffusion-Policy
 ```
 
-Simulator rollouts additionally require the benchmark backends used by the source:
-
-- RoboTwin 2.0, SAPIEN, task configurations and separately obtained assets.
-- Legacy Gym 0.21, MuJoCo 2.1 / mujoco-py, the MetaWorld V2 backend, and Adroit `mj_envs` / `mjrl` for Adroit/MetaWorld. These are external dependencies; newer Gymnasium/MetaWorld APIs are not drop-in replacements.
-- PyTorch3D for point-cloud sampling and Open3D for point-cloud generation.
-
-The original environment exports do not identify immutable revisions for the local benchmark forks. Use the benchmark versions matching your experiments; this package does not claim a fully pinned simulator environment.
-
 ## Datasets
 
 Prepare your own demonstrations. Set an **absolute** dataset directory:
